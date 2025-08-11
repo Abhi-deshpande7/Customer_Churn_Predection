@@ -6,6 +6,7 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_
 X_train = X_train.dropna()
 y_train = y_train[X_train.index]
 X_test = X_test.dropna()
+y_test = y_test[X_test.index]
 lr_model = LogisticRegression()
 lr_model.fit(X_train, y_train)
 y_pred = lr_model.predict(X_test)

@@ -1,8 +1,13 @@
 from Importing_Libraries import *
-data = pd.read_csv('/Users/shanmukhamundra/desktop/Telco_Churn.csv')
-df = data.drop(columns=['customerID','gender', 'Contract', 'SeniorCitizen',
+import os
+# Build a portable relative path to the dataset so the code works across different machines
+csv_path = os.path.join(os.path.dirname(__file__), 'Telco_Churn.csv')
+if not os.path.exists(csv_path):
+    raise FileNotFoundError(f"Dataset file not found at {csv_path}. Please place 'Telco_Churn.csv' in the project directory.")
+data = pd.read_csv(csv_path)
+df = data.drop(columns=['customerID', 'gender', 'Contract', 'SeniorCitizen',
                         'Partner', 'Dependents', 'PhoneService', 'MultipleLines',
-                        'InternetService', 'InternetService', 'OnlineSecurity', 'OnlineBackup',
+                        'InternetService', 'OnlineSecurity', 'OnlineBackup',
                         'DeviceProtection', 'TechSupport', 'StreamingTV', 'StreamingMovies',
                         'PaperlessBilling', 'PaymentMethod'])
 df = df
